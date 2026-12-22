@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4338ca" />
   <link rel="manifest" href="./manifest.json" />
-  <title>Class & Test Score Tracker</title>
+  <title>Class &amp; Test Score Tracker</title>
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- SheetJS (xlsx) via CDN for Excel (.xlsx/.xls) parsing -->
@@ -77,8 +77,8 @@
           </svg>
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">Class & Test Score Tracker</h1>
-          <p class="text-xs text-indigo-100/90">Offline K–12 Roster, Test Encoding & Master Score Record</p>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">Class &amp; Test Score Tracker</h1>
+          <p class="text-xs text-indigo-100/90">Offline K&ndash;12 Roster, Test Encoding &amp; Master Score Record</p>
         </div>
       </div>
 
@@ -95,10 +95,10 @@
     <nav class="bg-indigo-950/25 border-t border-white/15">
       <div class="max-w-6xl mx-auto px-2 sm:px-4 grid grid-cols-3 gap-1.5 py-2">
         <button type="button" id="tabBtn-classes" onclick="switchTab('classes')" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold text-center transition bg-white text-indigo-800 shadow-xs cursor-pointer">
-          1. Classes & Students
+          1. Classes &amp; Students
         </button>
         <button type="button" id="tabBtn-scores" onclick="switchTab('scores')" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold text-center transition text-indigo-100 hover:bg-white/10 cursor-pointer">
-          2. Tests & Score Entry
+          2. Tests &amp; Score Entry
         </button>
         <button type="button" id="tabBtn-display" onclick="switchTab('display')" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold text-center transition text-indigo-100 hover:bg-white/10 cursor-pointer">
           3. Score Display
@@ -134,11 +134,9 @@
           <h3 class="text-lg font-bold text-slate-900">Paste Roster from Excel / Sheets</h3>
           <p class="text-xs text-slate-500 mt-0.5">Highlight rows in Excel, Google Sheets, or CSV and paste below (Tab or Comma separated).</p>
         </div>
-        <button type="button" onclick="closePasteRosterModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2 py-1 rounded-lg cursor-pointer">×</button>
+        <button type="button" onclick="closePasteRosterModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2 py-1 rounded-lg cursor-pointer">&times;</button>
       </div>
-      <textarea id="pasteRosterTextarea" rows="8" placeholder="LRN	Last Name	First Name	Sex
-136482910001	Dela Cruz	Juan	Male
-136482910002	Santos	Maria Clara	Female" class="w-full p-3.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-mono-num focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+      <textarea id="pasteRosterTextarea" rows="8" placeholder="LRN&#9;Last Name&#9;First Name&#9;Sex&#10;136482910001&#9;Dela Cruz&#9;Juan&#9;Male&#10;136482910002&#9;Santos&#9;Maria Clara&#9;Female" class="w-full p-3.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-mono-num focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
       <div class="mt-4 flex justify-end gap-3">
         <button type="button" onclick="closePasteRosterModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
           Cancel
@@ -158,7 +156,7 @@
           <h3 class="text-lg font-bold text-slate-900">Edit Student Account</h3>
           <p class="text-xs text-slate-500 mt-0.5">All existing test scores for this student are preserved.</p>
         </div>
-        <button type="button" onclick="closeEditStudentModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2 py-1 rounded-lg cursor-pointer">×</button>
+        <button type="button" onclick="closeEditStudentModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2 py-1 rounded-lg cursor-pointer">&times;</button>
       </div>
       <form id="editStudentForm" onsubmit="handleEditStudentSubmit(event)" class="space-y-3.5">
         <input type="hidden" id="editStudentId" />
@@ -206,7 +204,7 @@
           <h3 class="text-lg font-bold text-slate-900">Edit Class Details</h3>
           <p class="text-xs text-slate-500 mt-0.5">Update Grade Level, Section, Subject, or School Year.</p>
         </div>
-        <button type="button" onclick="closeEditClassModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2 py-1 rounded-lg cursor-pointer">×</button>
+        <button type="button" onclick="closeEditClassModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2 py-1 rounded-lg cursor-pointer">&times;</button>
       </div>
       <form id="editClassForm" onsubmit="handleEditClassSubmit(event)" class="space-y-3.5">
         <input type="hidden" id="editClassId" />
@@ -471,7 +469,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3">
             <div class="flex flex-wrap items-center gap-2">
               <select id="rosterSortSelect" onchange="handleSortModeChange(this.value)" oninput="handleSortModeChange(this.value)" class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 outline-none">
-                <option value="alpha">Sort: Alphabetical (A–Z)</option>
+                <option value="alpha">Sort: Alphabetical (A&ndash;Z)</option>
                 <option value="male_first">By Gender: Male first, then Female</option>
                 <option value="female_first">By Gender: Female first, then Male</option>
               </select>
@@ -482,7 +480,7 @@
               </select>
             </div>
             <button type="button" onclick="switchTab('scores')" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition cursor-pointer">
-              Proceed to Tests & Score Entry →
+              Proceed to Tests &amp; Score Entry &rarr;
             </button>
           </div>
 
@@ -512,7 +510,7 @@
       <div id="scoresNoClassBanner" class="bg-amber-50 border border-amber-200 rounded-2xl p-6 text-center">
         <p class="text-sm font-semibold text-amber-900">Create and select a class first in Tab 1.</p>
         <button type="button" onclick="switchTab('classes')" class="mt-3 px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-xl cursor-pointer">
-          Go to Classes & Students
+          Go to Classes &amp; Students
         </button>
       </div>
 
@@ -568,7 +566,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <select id="scoresSortSelect" onchange="handleSortModeChange(this.value)" oninput="handleSortModeChange(this.value)" class="px-3 py-2 border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 outline-none">
-                <option value="alpha">Sort: Alphabetical (A–Z)</option>
+                <option value="alpha">Sort: Alphabetical (A&ndash;Z)</option>
                 <option value="male_first">By Gender: Male first, then Female</option>
                 <option value="female_first">By Gender: Female first, then Male</option>
               </select>
@@ -576,7 +574,7 @@
                 Save All Scores
               </button>
               <button type="button" onclick="switchTab('display')" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition cursor-pointer">
-                View Score Display →
+                View Score Display &rarr;
               </button>
             </div>
           </div>
@@ -607,7 +605,7 @@
       <div id="displayEmptyBanner" class="bg-amber-50 border border-amber-200 rounded-2xl p-6 text-center">
         <p class="text-sm font-semibold text-amber-900">Select a class and create at least one test to view results.</p>
         <button type="button" onclick="switchTab('scores')" class="mt-3 px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-xl cursor-pointer">
-          Go to Tests & Score Entry
+          Go to Tests &amp; Score Entry
         </button>
       </div>
 
@@ -625,7 +623,7 @@
           <div class="flex items-center justify-end gap-2 px-2">
             <label for="displaySortSelect" class="text-xs font-semibold text-slate-500">Order:</label>
             <select id="displaySortSelect" onchange="handleSortModeChange(this.value)" oninput="handleSortModeChange(this.value)" class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 outline-none">
-              <option value="alpha">Alphabetical (A–Z)</option>
+              <option value="alpha">Alphabetical (A&ndash;Z)</option>
               <option value="male_first">By Gender: Male first, then Female</option>
               <option value="female_first">By Gender: Female first, then Male</option>
             </select>
@@ -640,7 +638,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Single Test Report</span>
-                <h2 id="singleReportTitle" class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Class & Test</h2>
+                <h2 id="singleReportTitle" class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Class &amp; Test</h2>
                 <p id="singleReportSubtitle" class="text-xs text-slate-500 mt-0.5">Passing Threshold: 75%</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
@@ -669,7 +667,7 @@
                 <p id="kpiSingleHighest" class="text-xl font-bold font-mono-num text-emerald-900 mt-1">--</p>
               </div>
               <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5">
-                <p class="text-xs font-medium text-amber-800">Passing Rate (≥75%)</p>
+                <p class="text-xs font-medium text-amber-800">Passing Rate (&ge;75%)</p>
                 <p id="kpiSinglePassRate" class="text-xl font-bold font-mono-num text-amber-950 mt-1">--</p>
               </div>
             </div>
@@ -679,7 +677,7 @@
           <div class="bg-white rounded-2xl shadow-xs border border-slate-200/90 overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
               <h3 class="text-sm font-bold text-slate-900">Student Scores Breakdown</h3>
-              <span class="text-xs text-slate-500">Passing Standard: ≥75%</span>
+              <span class="text-xs text-slate-500">Passing Standard: &ge;75%</span>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
@@ -763,7 +761,7 @@
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-400">
-    Class & Test Score Tracker • Saved automatically on your device • Export CSV anytime for backup.
+    Class &amp; Test Score Tracker &bull; Saved automatically on your device &bull; Export CSV anytime for backup.
   </footer>
 
   <!-- ===================================================================== -->
@@ -869,11 +867,11 @@
 
       function escapeHtml(value) {
         return String(value == null ? '' : value)
-          .replace(/&/g, '&')
-          .replace(/</g, '<')
-          .replace(/>/g, '>')
-          .replace(/"/g, '"')
-          .replace(/'/g, ''');
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
       }
 
       function normalizeSex(raw) {
@@ -891,7 +889,7 @@
         if (s === 'Female') {
           return '<span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-pink-100 text-pink-800">Female</span>';
         }
-        return '<span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-400">—</span>';
+        return '<span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-400">&mdash;</span>';
       }
 
       function getSortedStudents(students, sortMode, sexFilter) {
@@ -1090,35 +1088,40 @@
 
       function handleEditClassSubmit(event) {
         if (event) event.preventDefault();
-        const classId = document.getElementById('editClassId').value;
-        const cls = state.classes.find(function (c) { return c.id === classId; });
-        if (!cls) return false;
+        try {
+          const classId = document.getElementById('editClassId').value;
+          const cls = state.classes.find(function (c) { return c.id === classId; });
+          if (!cls) return false;
 
-        const gradeSel = document.getElementById('editGradeSelect').value;
-        const grade = gradeSel === 'Other'
-          ? document.getElementById('editGradeOtherInput').value.trim()
-          : gradeSel;
-        const section = document.getElementById('editSectionInput').value.trim();
-        const schoolYear = document.getElementById('editSchoolYearInput').value.trim();
-        const subjSel = document.getElementById('editSubjectSelect').value;
-        const subject = subjSel === 'Other'
-          ? document.getElementById('editSubjectOtherInput').value.trim()
-          : subjSel;
+          const gradeSel = document.getElementById('editGradeSelect').value;
+          const grade = gradeSel === 'Other'
+            ? document.getElementById('editGradeOtherInput').value.trim()
+            : gradeSel;
+          const section = document.getElementById('editSectionInput').value.trim();
+          const schoolYear = document.getElementById('editSchoolYearInput').value.trim();
+          const subjSel = document.getElementById('editSubjectSelect').value;
+          const subject = subjSel === 'Other'
+            ? document.getElementById('editSubjectOtherInput').value.trim()
+            : subjSel;
 
-        if (!grade || !section || !subject) {
-          showToast('Please complete Grade Level, Section, and Subject.', 'error');
-          return false;
+          if (!grade || !section || !subject) {
+            showToast('Please complete Grade Level, Section, and Subject.', 'error');
+            return false;
+          }
+
+          cls.grade = grade;
+          cls.section = section;
+          cls.schoolYear = schoolYear;
+          cls.subject = subject;
+
+          saveState();
+          closeEditClassModal();
+          renderAll();
+          showToast('Updated class details.', 'success');
+        } catch (err) {
+          console.error('Edit class failed:', err);
+          showToast('Could not update class: ' + (err && err.message ? err.message : 'unexpected error'), 'error');
         }
-
-        cls.grade = grade;
-        cls.section = section;
-        cls.schoolYear = schoolYear;
-        cls.subject = subject;
-
-        saveState();
-        closeEditClassModal();
-        renderAll();
-        showToast('Updated class details.', 'success');
         return false;
       }
 
@@ -1150,49 +1153,53 @@
       // =====================================================================
       function handleCreateClassSubmit(event) {
         if (event) event.preventDefault();
+        try {
+          const gradeSel = document.getElementById('gradeSelect').value;
+          const gradeOther = document.getElementById('gradeOtherInput').value.trim();
+          const grade = gradeSel === 'Other' ? gradeOther : gradeSel;
 
-        const gradeSel = document.getElementById('gradeSelect').value;
-        const gradeOther = document.getElementById('gradeOtherInput').value.trim();
-        const grade = gradeSel === 'Other' ? gradeOther : gradeSel;
+          const section = document.getElementById('sectionInput').value.trim();
+          const schoolYear = document.getElementById('schoolYearInput').value.trim();
 
-        const section = document.getElementById('sectionInput').value.trim();
-        const schoolYear = document.getElementById('schoolYearInput').value.trim();
+          const subjSel = document.getElementById('subjectSelect').value;
+          const subjOther = document.getElementById('subjectOtherInput').value.trim();
+          const subject = subjSel === 'Other' ? subjOther : subjSel;
 
-        const subjSel = document.getElementById('subjectSelect').value;
-        const subjOther = document.getElementById('subjectOtherInput').value.trim();
-        const subject = subjSel === 'Other' ? subjOther : subjSel;
+          if (!grade || !section || !subject) {
+            showToast('Please complete Grade Level, Section, and Subject.', 'error');
+            return false;
+          }
 
-        if (!grade || !section || !subject) {
-          showToast('Please complete Grade Level, Section, and Subject.', 'error');
-          return false;
-        }
+          const newClass = {
+            id: makeId('cls'),
+            grade: grade,
+            section: section,
+            schoolYear: schoolYear,
+            subject: subject,
+            students: [],
+            tests: []
+          };
 
-        const newClass = {
-          id: makeId('cls'),
-          grade: grade,
-          section: section,
-          schoolYear: schoolYear,
-          subject: subject,
-          students: [],
-          tests: []
-        };
+          state.classes.push(newClass);
+          state.activeClassId = newClass.id;
+          state.activeTestId = '';
+          saveState();
 
-        state.classes.push(newClass);
-        state.activeClassId = newClass.id;
-        state.activeTestId = '';
-        saveState();
+          document.getElementById('createClassForm').reset();
+          toggleGradeOther('');
+          toggleSubjectOther('');
 
-        document.getElementById('createClassForm').reset();
-        toggleGradeOther('');
-        toggleSubjectOther('');
+          renderAll();
+          const syLabel = schoolYear ? ' · SY ' + schoolYear : '';
+          showToast('Created class: ' + grade + ' - ' + section + ' (' + subject + ')' + syLabel, 'success');
 
-        renderAll();
-        const syLabel = schoolYear ? ' · SY ' + schoolYear : '';
-        showToast('Created class: ' + grade + ' - ' + section + ' (' + subject + ')' + syLabel, 'success');
-
-        const rosterPanel = document.getElementById('rosterPanel');
-        if (rosterPanel && !rosterPanel.classList.contains('hidden')) {
-          rosterPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          const rosterPanel = document.getElementById('rosterPanel');
+          if (rosterPanel && !rosterPanel.classList.contains('hidden') && typeof rosterPanel.scrollIntoView === 'function') {
+            rosterPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        } catch (err) {
+          console.error('Create class failed:', err);
+          showToast('Could not create class: ' + (err && err.message ? err.message : 'unexpected error'), 'error');
         }
         return false;
       }
@@ -1219,45 +1226,50 @@
 
       function handleAddStudentSubmit(event) {
         if (event) event.preventDefault();
-        const cls = getActiveClass();
-        if (!cls) {
-          showToast('Please create and select a class first.', 'error');
-          return false;
+        try {
+          const cls = getActiveClass();
+          if (!cls) {
+            showToast('Please create and select a class first.', 'error');
+            return false;
+          }
+
+          const lrn = document.getElementById('manualLrnInput').value.trim();
+          const lastName = document.getElementById('manualLastNameInput').value.trim();
+          const firstName = document.getElementById('manualFirstNameInput').value.trim();
+          const sex = normalizeSex(document.getElementById('manualSexSelect').value);
+
+          if (!lastName || !firstName) {
+            showToast('Last Name and First Name are required.', 'error');
+            return false;
+          }
+
+          const isDuplicate = cls.students.some(function (s) {
+            if (lrn && s.lrn && s.lrn.toLowerCase() === lrn.toLowerCase()) return true;
+            return s.lastName.toLowerCase() === lastName.toLowerCase() &&
+                   s.firstName.toLowerCase() === firstName.toLowerCase();
+          });
+
+          if (isDuplicate) {
+            showToast('Student "' + lastName + ', ' + firstName + '" is already in this class.', 'error');
+            return false;
+          }
+
+          cls.students.push({
+            id: makeId('stu'),
+            lrn: lrn,
+            lastName: lastName,
+            firstName: firstName,
+            sex: sex
+          });
+
+          saveState();
+          document.getElementById('addStudentForm').reset();
+          renderAll();
+          showToast('Added ' + lastName + ', ' + firstName, 'success');
+        } catch (err) {
+          console.error('Add student failed:', err);
+          showToast('Could not add student: ' + (err && err.message ? err.message : 'unexpected error'), 'error');
         }
-
-        const lrn = document.getElementById('manualLrnInput').value.trim();
-        const lastName = document.getElementById('manualLastNameInput').value.trim();
-        const firstName = document.getElementById('manualFirstNameInput').value.trim();
-        const sex = normalizeSex(document.getElementById('manualSexSelect').value);
-
-        if (!lastName || !firstName) {
-          showToast('Last Name and First Name are required.', 'error');
-          return false;
-        }
-
-        const isDuplicate = cls.students.some(function (s) {
-          if (lrn && s.lrn && s.lrn.toLowerCase() === lrn.toLowerCase()) return true;
-          return s.lastName.toLowerCase() === lastName.toLowerCase() &&
-                 s.firstName.toLowerCase() === firstName.toLowerCase();
-        });
-
-        if (isDuplicate) {
-          showToast('Student "' + lastName + ', ' + firstName + '" is already in this class.', 'error');
-          return false;
-        }
-
-        cls.students.push({
-          id: makeId('stu'),
-          lrn: lrn,
-          lastName: lastName,
-          firstName: firstName,
-          sex: sex
-        });
-
-        saveState();
-        document.getElementById('addStudentForm').reset();
-        renderAll();
-        showToast('Added ' + lastName + ', ' + firstName, 'success');
         return false;
       }
 
@@ -1287,44 +1299,49 @@
 
       function handleEditStudentSubmit(event) {
         if (event) event.preventDefault();
-        const cls = getActiveClass();
-        if (!cls) return false;
+        try {
+          const cls = getActiveClass();
+          if (!cls) return false;
 
-        const studentId = document.getElementById('editStudentId').value;
-        const stu = cls.students.find(function (s) { return s.id === studentId; });
-        if (!stu) return false;
+          const studentId = document.getElementById('editStudentId').value;
+          const stu = cls.students.find(function (s) { return s.id === studentId; });
+          if (!stu) return false;
 
-        const lrn = document.getElementById('editStudentLrn').value.trim();
-        const lastName = document.getElementById('editStudentLastName').value.trim();
-        const firstName = document.getElementById('editStudentFirstName').value.trim();
-        const sex = normalizeSex(document.getElementById('editStudentSex').value);
+          const lrn = document.getElementById('editStudentLrn').value.trim();
+          const lastName = document.getElementById('editStudentLastName').value.trim();
+          const firstName = document.getElementById('editStudentFirstName').value.trim();
+          const sex = normalizeSex(document.getElementById('editStudentSex').value);
 
-        if (!lastName || !firstName) {
-          showToast('Last Name and First Name are required.', 'error');
-          return false;
+          if (!lastName || !firstName) {
+            showToast('Last Name and First Name are required.', 'error');
+            return false;
+          }
+
+          const isDuplicate = cls.students.some(function (other) {
+            if (other.id === studentId) return false;
+            if (lrn && other.lrn && other.lrn.toLowerCase() === lrn.toLowerCase()) return true;
+            return other.lastName.toLowerCase() === lastName.toLowerCase() &&
+                   other.firstName.toLowerCase() === firstName.toLowerCase();
+          });
+
+          if (isDuplicate) {
+            showToast('Another student with that LRN or name already exists in this class.', 'error');
+            return false;
+          }
+
+          stu.lrn = lrn;
+          stu.lastName = lastName;
+          stu.firstName = firstName;
+          stu.sex = sex;
+
+          saveState();
+          closeEditStudentModal();
+          renderAll();
+          showToast('Updated account for ' + lastName + ', ' + firstName, 'success');
+        } catch (err) {
+          console.error('Edit student failed:', err);
+          showToast('Could not update student: ' + (err && err.message ? err.message : 'unexpected error'), 'error');
         }
-
-        const isDuplicate = cls.students.some(function (other) {
-          if (other.id === studentId) return false;
-          if (lrn && other.lrn && other.lrn.toLowerCase() === lrn.toLowerCase()) return true;
-          return other.lastName.toLowerCase() === lastName.toLowerCase() &&
-                 other.firstName.toLowerCase() === firstName.toLowerCase();
-        });
-
-        if (isDuplicate) {
-          showToast('Another student with that LRN or name already exists in this class.', 'error');
-          return false;
-        }
-
-        stu.lrn = lrn;
-        stu.lastName = lastName;
-        stu.firstName = firstName;
-        stu.sex = sex;
-
-        saveState();
-        closeEditStudentModal();
-        renderAll();
-        showToast('Updated account for ' + lastName + ', ' + firstName, 'success');
         return false;
       }
 
@@ -1676,34 +1693,39 @@
       // =====================================================================
       function handleCreateTestSubmit(event) {
         if (event) event.preventDefault();
-        const cls = getActiveClass();
-        if (!cls) {
-          showToast('Please select a class first.', 'error');
-          return false;
+        try {
+          const cls = getActiveClass();
+          if (!cls) {
+            showToast('Please select a class first.', 'error');
+            return false;
+          }
+
+          const name = document.getElementById('testNameInput').value.trim();
+          const maxScore = parseFloat(document.getElementById('testMaxScoreInput').value);
+
+          if (!name || isNaN(maxScore) || maxScore <= 0) {
+            showToast('Enter a valid test name and highest score (> 0).', 'error');
+            return false;
+          }
+
+          const newTest = {
+            id: makeId('tst'),
+            name: name,
+            maxScore: maxScore,
+            scores: {}
+          };
+
+          cls.tests.push(newTest);
+          state.activeTestId = newTest.id;
+          saveState();
+
+          document.getElementById('testNameInput').value = '';
+          renderAll();
+          showToast('Created test "' + name + '" (Max: ' + maxScore + ')', 'success');
+        } catch (err) {
+          console.error('Create test failed:', err);
+          showToast('Could not create test: ' + (err && err.message ? err.message : 'unexpected error'), 'error');
         }
-
-        const name = document.getElementById('testNameInput').value.trim();
-        const maxScore = parseFloat(document.getElementById('testMaxScoreInput').value);
-
-        if (!name || isNaN(maxScore) || maxScore <= 0) {
-          showToast('Enter a valid test name and highest score (> 0).', 'error');
-          return false;
-        }
-
-        const newTest = {
-          id: makeId('tst'),
-          name: name,
-          maxScore: maxScore,
-          scores: {}
-        };
-
-        cls.tests.push(newTest);
-        state.activeTestId = newTest.id;
-        saveState();
-
-        document.getElementById('testNameInput').value = '';
-        renderAll();
-        showToast('Created test "' + name + '" (Max: ' + maxScore + ')', 'success');
         return false;
       }
 
@@ -2002,10 +2024,10 @@
             '<div class="rounded-xl border ' + cardCls + ' p-3.5 flex items-start justify-between gap-2 transition">' +
               '<button type="button" onclick="selectClass(\'' + cls.id + '\')" class="text-left flex-1 cursor-pointer">' +
                 '<div class="text-sm font-bold text-slate-900">' + escapeHtml(cls.grade) + ' - ' + escapeHtml(cls.section) + '</div>' +
-                '<div class="text-xs font-medium text-indigo-700 mt-0.5">' + escapeHtml(cls.subject) + (cls.schoolYear ? ' • SY ' + escapeHtml(cls.schoolYear) : '') + '</div>' +
+                '<div class="text-xs font-medium text-indigo-700 mt-0.5">' + escapeHtml(cls.subject) + (cls.schoolYear ? ' &bull; SY ' + escapeHtml(cls.schoolYear) : '') + '</div>' +
                 '<div class="flex items-center gap-3 mt-2 text-[11px] font-semibold text-slate-500">' +
                   '<span>' + cls.students.length + ' Student' + (cls.students.length === 1 ? '' : 's') + '</span>' +
-                  '<span>•</span>' +
+                  '<span>&bull;</span>' +
                   '<span>' + cls.tests.length + ' Test' + (cls.tests.length === 1 ? '' : 's') + '</span>' +
                 '</div>' +
               '</button>' +
@@ -2296,7 +2318,7 @@
                 '<td class="py-3 px-3 font-semibold text-slate-800">' + escapeHtml(stu.lastName) + '</td>' +
                 '<td class="py-3 px-3 text-slate-800">' + escapeHtml(stu.firstName) + '</td>' +
                 '<td class="py-3 px-3">' + renderSexBadge(stu.sex) + '</td>' +
-                '<td class="py-3 px-3 text-center text-slate-400">—</td>' +
+                '<td class="py-3 px-3 text-center text-slate-400">&mdash;</td>' +
                 '<td class="py-3 px-3 text-center text-slate-400 font-mono-num">' + test.maxScore + '</td>' +
                 '<td class="py-3 px-3 text-center text-slate-400 font-mono-num">--</td>' +
                 '<td class="py-3 px-3 text-right"><span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-500">No Score</span></td>' +
@@ -2407,7 +2429,7 @@
             const sc = t.scores[stu.id];
             const hasScore = sc !== undefined && sc !== null && !isNaN(sc);
             if (!hasScore) {
-              return '<td class="py-2.5 px-3 text-center text-slate-400 text-xs">—</td>';
+              return '<td class="py-2.5 px-3 text-center text-slate-400 text-xs">&mdash;</td>';
             }
             earned += sc;
             possible += t.maxScore;
@@ -2428,7 +2450,7 @@
                 '<td class="py-2.5 px-3 font-medium text-slate-800 sticky left-0 bg-white z-10 border-r border-slate-100">' + escapeHtml(stu.lastName) + ', ' + escapeHtml(stu.firstName) + '</td>' +
                 '<td class="py-2.5 px-3 text-center">' + renderSexBadge(stu.sex) + '</td>' +
                 cells +
-                '<td class="py-2.5 px-3 text-center text-slate-400 text-xs bg-indigo-50/20 border-l border-slate-100">—</td>' +
+                '<td class="py-2.5 px-3 text-center text-slate-400 text-xs bg-indigo-50/20 border-l border-slate-100">&mdash;</td>' +
                 '<td class="py-2.5 px-3 text-center text-slate-400 text-xs font-mono-num bg-indigo-50/20">--</td>' +
                 '<td class="py-2.5 px-3 text-right bg-indigo-50/20"><span class="inline-block px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-500">No Score</span></td>' +
               '</tr>';
@@ -2563,4 +2585,3 @@
   </script>
 </body>
 </html>
-```[cite: 1]
